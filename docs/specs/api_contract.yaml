@@ -1,0 +1,62 @@
+# API_CONTRACT.md
+
+## Auth Service
+
+### POST /api/auth/login
+
+| Attribute         | Value                                   |
+|-------------------|-----------------------------------------|
+| HTTP Method       | POST                                    |
+| Path              | /api/auth/login                         |
+| Auth Required     | No                                      |
+| Request Body      | `AuthRequest`                           |
+| Response Body     | `AuthResponse`                          |
+| Status Codes      | 200                                     |
+
+#### Request Body Schema (`AuthRequest`)
+
+| Field     | Type   | Required |
+|-----------|--------|----------|
+| username  | string | Yes      |
+| password  | string | Yes      |
+
+#### Response Body Schema (`AuthResponse`)
+
+| Field      | Type   |
+|------------|--------|
+| token      | string |
+| expiresAt  | string (ISO 8601) |
+
+---
+
+## Calculator Service
+
+### POST /api/calculate
+
+| Attribute         | Value                                   |
+|-------------------|-----------------------------------------|
+| HTTP Method       | POST                                    |
+| Path              | /api/calculate                          |
+| Auth Required     | Yes (Authorization: Bearer &lt;JWT&gt;) |
+| Request Body      | `CalculationRequest`                    |
+| Response Body     | `CalculationResponse`                   |
+| Status Codes      | 200                                     |
+
+#### Request Body Schema (`CalculationRequest`)
+
+| Field      | Type                | Required |
+|------------|---------------------|----------|
+| operation  | string ("sum" \| "subtract") | Yes      |
+| operand1   | number (double)     | Yes      |
+| operand2   | number (double)     | Yes      |
+
+#### Response Body Schema (`CalculationResponse`)
+
+| Field         | Type                |
+|---------------|---------------------|
+| result        | number (double)     |
+| operation     | string ("sum" \| "subtract") |
+| operand1      | number (double)     |
+| operand2      | number (double)     |
+| calculationId | string              |
+| timestamp     | string (ISO 8601)   |
